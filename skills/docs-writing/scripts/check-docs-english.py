@@ -20,7 +20,7 @@ Exit status is 0 when the corpus-wide clean-sentence rate is at least
 --threshold.
 
 Usage:
-  python3 scripts/check-docs-english.py [path ...] [--threshold 0.80]
+  python3 skills/docs-writing/scripts/check-docs-english.py [path ...] [--threshold 0.80]
 
 With no path arguments it checks every Markdown file under ./docs of the
 current directory. Point it at any file or directory you pass explicitly.

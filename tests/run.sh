@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Regression tests for scripts/check-docs-english.py.
+# Regression tests for skills/docs-writing/scripts/check-docs-english.py.
 #   tests/clean.md          plain prose: must stay 100% clean
 #   tests/cliches.md        one cliché per sentence: every sentence flagged
 #   tests/prose-baseline.md cliché-riddled guide: must fail at default threshold
@@ -7,7 +7,7 @@
 #                           heading: --cliches-only flags only the clichés
 set -u
 cd "$(dirname "$0")/.."
-checker=scripts/check-docs-english.py
+checker=skills/docs-writing/scripts/check-docs-english.py
 fail=0
 
 out=$(python3 "$checker" tests/clean.md)

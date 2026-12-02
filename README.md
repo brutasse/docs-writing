@@ -5,11 +5,13 @@ and reviews prose in simplified technical English, following the
 ASD-STE100 standard. It automates the checkable rules and keeps the
 facts intact while it rewrites.
 
-The repo has two parts:
+## Layout
 
-- `SKILL.md` — the rules the agent follows
-- `scripts/check-docs-english.py` — the checker, a Python 3 script with
-  no dependencies
+| Path | What it is |
+|---|---|
+| `skills/docs-writing/SKILL.md` | The rules the agent follows. |
+| `skills/docs-writing/scripts/check-docs-english.py` | The checker: a Python 3 script, no dependencies. Installed with the skill. |
+| `tests/` | Regression fixtures for the checker. Not part of the skill. |
 
 `bash tests/run.sh` runs the checker's regression fixtures.
 
@@ -40,7 +42,7 @@ time to notice a problem.
 Run the checker from the repo root:
 
 ```
-python3 scripts/check-docs-english.py docs/
+python3 skills/docs-writing/scripts/check-docs-english.py docs/
 ```
 
 Pass any file or directory instead. Without a path, the checker tests
@@ -64,9 +66,9 @@ together. The checker exits non-zero when any rate is below the
 threshold, which defaults to 0.80.
 
 ```
-python3 scripts/check-docs-english.py docs/ --threshold 0.9
-python3 scripts/check-docs-english.py docs/ --examples 5
-python3 scripts/check-docs-english.py marketing/ --cliches-only
+python3 skills/docs-writing/scripts/check-docs-english.py docs/ --threshold 0.9
+python3 skills/docs-writing/scripts/check-docs-english.py docs/ --examples 5
+python3 skills/docs-writing/scripts/check-docs-english.py marketing/ --cliches-only
 ```
 
 `--examples N` prints the first N violations of each file.
@@ -86,13 +88,13 @@ your machine and asks which ones to install to. It installs to the
 current project by default. Add `-g` to install to your home directory
 instead.
 
-Or clone the repo into your agent's skills directory:
+Or clone and symlink the skill into `~/.agents/skills/`:
 
 ```
-git clone https://github.com/brutasse/docs-writing ~/.agents/skills/docs-writing
+git clone https://github.com/brutasse/docs-writing
+cd docs-writing
+ln -s "$PWD/skills/docs-writing" ~/.agents/skills/docs-writing
 ```
-
-If your agent uses another path, clone there instead.
 
 ## License
 
