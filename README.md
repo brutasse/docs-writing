@@ -75,7 +75,18 @@ exempted files or sections.
 
 ## Install
 
-Clone the repo into your agent's skills directory:
+Install with the [skills CLI](https://github.com/vercel-labs/skills):
+
+```
+npx skills add brutasse/docs-writing
+```
+
+The CLI needs Node.js 22.20 or later. It detects the coding agents on
+your machine and asks which ones to install to. It installs to the
+current project by default. Add `-g` to install to your home directory
+instead.
+
+Or clone the repo into your agent's skills directory:
 
 ```
 git clone https://github.com/brutasse/docs-writing ~/.agents/skills/docs-writing
